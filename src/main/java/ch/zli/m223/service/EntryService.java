@@ -35,7 +35,6 @@ public class EntryService {
         if (existingEntry != null) {
             existingEntry.setCheckIn(entry.getCheckIn());
             existingEntry.setCheckOut(entry.getCheckOut());
-            entryRepository.persist(existingEntry);
             return existingEntry;
         }
         return null;

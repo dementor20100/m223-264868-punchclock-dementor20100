@@ -3,6 +3,7 @@ package ch.zli.m223.controller;
 import java.util.List;
 
 import jakarta.inject.Inject;
+import jakarta.validation.Valid;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
@@ -16,6 +17,7 @@ import jakarta.ws.rs.core.MediaType;
 import org.eclipse.microprofile.openapi.annotations.Operation;
 import org.eclipse.microprofile.openapi.annotations.tags.Tag;
 
+import ch.zli.m223.dtos.EntryDto;
 import ch.zli.m223.model.Entry;
 import ch.zli.m223.service.EntryService;
 
@@ -37,15 +39,11 @@ public class EntryController {
     @Produces(MediaType.APPLICATION_JSON)
     @Consumes(MediaType.APPLICATION_JSON)
     @Operation(summary = "Creates a new entry.", description = "Creates a new entry and returns the newly added entry.")
-    public Entry create(Entry entry) {
+    public Entry create(@Valid EntryDto entryDto) {
+        Entry entry = new Entry();
+        entry.setCheckIn(entryDto.getCheckIn());
+        entry.setCheckOut(entryDto.getCheckOut());
         return entryService.createEntry(entry);
-    }
-
-    @DELETE
-    @Path("/{id}")
-    @Operation(summary = "Deletes an entry.", description = "Deletes an entry by its ID")
-    public void delete(@PathParam("id") Long id) {
-        entryService.deleteEntry(id);
     }
 
     @PATCH
@@ -53,8 +51,19 @@ public class EntryController {
     @Produces(MediaType.APPLICATION_JSON)
     @Consumes(MediaType.APPLICATION_JSON)
     @Operation(summary = "Updates an entry.", description = "Updates an entry by its ID")
-    public Entry update(@PathParam("id") Long id, Entry entry) {
+    public Entry update(@PathParam("id") Long id, EntryDto entryDto) {
+        Entry entry = new Entry();
+        entry.setId(id);
+        entry.setCheckIn(entryDto.getCheckIn());
+        entry.setCheckOut(entryDto.getCheckOut());
         return entryService.updateEntry(id, entry);
+    }
+
+    @DELETE
+    @Path("/{id}")
+    @Operation(summary = "Deletes an entry.", description = "Deletes an entry by its ID")
+    public void delete(@PathParam("id") Long id) {
+        entryService.deleteEntry(id);
     }
 
 }
