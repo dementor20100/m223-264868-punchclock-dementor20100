@@ -9,6 +9,7 @@ import jakarta.ws.rs.GET;
 import jakarta.ws.rs.PATCH;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
@@ -42,10 +43,8 @@ public class EntryController {
 
     @DELETE
     @Path("/{id}")
-    @Produces(MediaType.APPLICATION_JSON)
-    @Consumes(MediaType.APPLICATION_JSON)
     @Operation(summary = "Deletes an entry.", description = "Deletes an entry by its ID")
-    public void delete(Long id) {
+    public void delete(@PathParam("id") Long id) {
         entryService.deleteEntry(id);
     }
 
@@ -54,7 +53,7 @@ public class EntryController {
     @Produces(MediaType.APPLICATION_JSON)
     @Consumes(MediaType.APPLICATION_JSON)
     @Operation(summary = "Updates an entry.", description = "Updates an entry by its ID")
-    public Entry update(Long id, Entry entry) {
+    public Entry update(@PathParam("id") Long id, Entry entry) {
         return entryService.updateEntry(id, entry);
     }
 
